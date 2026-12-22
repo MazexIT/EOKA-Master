@@ -35,7 +35,7 @@ test.describe('in an English browser', () => {
   test('the app still starts in Ukrainian', async ({ page }) => {
     await page.goto('/#/raid');
     await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Рейд');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Що ламаємо?');
   });
 });
 
@@ -85,7 +85,7 @@ test('the offline file works from disk', async ({ page }) => {
   test.skip(!existsSync(file), 'run "npm run build:offline" first');
   const errors = collectErrors(page);
   await page.goto(`${pathToFileURL(file).href}#/raid`);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Рейд');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Що ламаємо?');
   expect(errors).toEqual([]);
 });
 

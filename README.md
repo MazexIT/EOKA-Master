@@ -41,9 +41,10 @@ The first browser test run needs `npx playwright install chromium`.
 
 ## Game data
 
-`src/data` holds items, loot and our own icons. Names, recipes and drop chances come from the official
-[Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Five recipes missing there (three rockets, SAM ammo, Tesla coil) were
-checked against several current sites in December 2026. Item descriptions are left out because that text
+`src/data` holds items, loot, raid targets and our own icons. Names and drop chances come from the official
+[Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Recipes, research, recycling, damage and health come from the game
+files through [rust-items-json](https://github.com/bobosneefdev/rust-items-json) (build 25824447, October 2026), with the November
+2026 changes applied. Raid counts are calculated in `src/lib/raid.ts` and tested against published ones. Item descriptions are left out because that text
 belongs to Facepunch. `src/lib/gameData.test.ts` checks the files.
 
 ## Licence

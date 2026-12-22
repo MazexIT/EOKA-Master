@@ -1,8 +1,9 @@
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { useI18n } from '@/i18n';
 import { gameTerm } from '@/i18n/gameTerms';
 import { getDrops, getItem, getUses, type Item } from '@/lib/gameData';
+import { changeCount, isRaidTarget, raidStore } from '@/lib/raid';
 import { CopyButton } from '@/ui/CopyButton';
 import { ItemIcon } from '@/ui/ItemIcon';
 import { Fact } from './Fact';
@@ -24,6 +25,7 @@ export function ItemDetail() {
 function ItemArticle({ item }: { item: Item }) {
   const { t, language, localName, number, decimal, duration } = useI18n();
   const { fullName, shortName } = useItemNames();
+  const navigate = useNavigate();
   const drops = getDrops(item.id);
   const uses = getUses(item.id);
   const itemLink = (id: string) => (
@@ -48,6 +50,18 @@ function ItemArticle({ item }: { item: Item }) {
           <div className="row">
             <CopyButton text={String(item.gameId)} label={t('copy_id')} />
             <CopyButton text={item.id} label={t('copy_name')} />
+            {isRaidTarget(item.id) && (
+              <button
+                type="button"
+                className="button small primary"
+                onClick={() => {
+                  raidStore.set((entries) => changeCount(entries, item.id, 1));
+                  void navigate('/raid', { viewTransition: true });
+                }}
+              >
+                {t('add_to_raid')}
+              </button>
+            )}
           </div>
         </div>
       </header>

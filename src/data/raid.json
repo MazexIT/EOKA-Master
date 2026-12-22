@@ -1,0 +1,267 @@
+{
+ "explosives": [
+  {
+   "id": "ammo.rifle.explosive",
+   "damage": {
+    "explosion": 5,
+    "bullet": 50
+   }
+  },
+  {
+   "id": "explosive.satchel",
+   "damage": {
+    "explosion": 75,
+    "blunt": 200,
+    "stab": 200
+   }
+  },
+  {
+   "id": "explosive.timed",
+   "damage": {
+    "explosion": 550
+   }
+  },
+  {
+   "id": "ammo.rocket.basic",
+   "damage": {
+    "explosion": 275,
+    "blunt": 75
+   }
+  }
+ ],
+ "targets": [
+  {
+   "id": "door.hinged.wood",
+   "group": "doors",
+   "health": 200,
+   "takes": {
+    "explosion": 2,
+    "blunt": 0.05,
+    "stab": 0.05,
+    "bullet": 0.025
+   }
+  },
+  {
+   "id": "door.hinged.metal",
+   "group": "doors",
+   "health": 250,
+   "takes": {
+    "explosion": 0.8,
+    "blunt": 0.05
+   }
+  },
+  {
+   "id": "wall.frame.garagedoor",
+   "group": "doors",
+   "health": 600,
+   "takes": {
+    "explosion": 0.8,
+    "blunt": 0.05
+   }
+  },
+  {
+   "id": "door.hinged.toptier",
+   "group": "doors",
+   "health": 1000,
+   "takes": {
+    "explosion": 0.8,
+    "blunt": 0.05
+   }
+  },
+  {
+   "id": "floor.ladder.hatch",
+   "group": "doors",
+   "health": 250,
+   "takes": {
+    "explosion": 0.8,
+    "blunt": 0.05
+   }
+  },
+  {
+   "id": "wall.frame.shopfront.metal",
+   "group": "doors",
+   "health": 750,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.01,
+    "stab": 0.02,
+    "bullet": 5e-05
+   }
+  },
+  {
+   "id": "wall.wood",
+   "group": "walls",
+   "health": 250,
+   "takes": {
+    "explosion": 0.9,
+    "blunt": 0.02,
+    "stab": 0.1,
+    "bullet": 0.015
+   }
+  },
+  {
+   "id": "wall.stone",
+   "group": "walls",
+   "health": 500,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.02,
+    "stab": 0.05,
+    "bullet": 0.005
+   }
+  },
+  {
+   "id": "wall.metal",
+   "group": "walls",
+   "health": 1000,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.01,
+    "stab": 0.02,
+    "bullet": 5e-05
+   }
+  },
+  {
+   "id": "wall.armored",
+   "group": "walls",
+   "health": 2000,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.01,
+    "stab": 0.02,
+    "bullet": 5e-05
+   }
+  },
+  {
+   "id": "wall.external.high",
+   "group": "walls",
+   "health": 500,
+   "takes": {
+    "explosion": 0.9,
+    "blunt": 0.02,
+    "stab": 0.1,
+    "bullet": 0.015
+   }
+  },
+  {
+   "id": "wall.external.high.stone",
+   "group": "walls",
+   "health": 500,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.02,
+    "stab": 0.05,
+    "bullet": 0.005
+   }
+  },
+  {
+   "id": "wall.window.bars.metal",
+   "group": "walls",
+   "health": 500,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.01,
+    "stab": 0.02,
+    "bullet": 5e-05
+   }
+  },
+  {
+   "id": "wall.window.bars.toptier",
+   "group": "walls",
+   "health": 500,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.01,
+    "stab": 0.02,
+    "bullet": 5e-05
+   }
+  },
+  {
+   "id": "cupboard.tool",
+   "group": "inside",
+   "health": 100,
+   "takes": {
+    "explosion": 2,
+    "blunt": 0.05,
+    "stab": 0.05,
+    "bullet": 0.025
+   }
+  },
+  {
+   "id": "autoturret",
+   "group": "inside",
+   "health": 1000,
+   "takes": {
+    "explosion": 1,
+    "blunt": 0.5,
+    "stab": 0.5,
+    "bullet": 0.1
+   }
+  },
+  {
+   "id": "samsite",
+   "group": "inside",
+   "health": 1000,
+   "takes": {
+    "explosion": 1,
+    "blunt": 0.5,
+    "stab": 0.5
+   }
+  },
+  {
+   "id": "guntrap",
+   "group": "inside",
+   "health": 300,
+   "takes": {
+    "explosion": 1,
+    "blunt": 0.1,
+    "stab": 0.5,
+    "bullet": 0.1
+   }
+  },
+  {
+   "id": "flameturret",
+   "group": "inside",
+   "health": 300,
+   "takes": {
+    "explosion": 1,
+    "blunt": 0.1,
+    "stab": 0.5,
+    "bullet": 0.1
+   }
+  },
+  {
+   "id": "vending.machine",
+   "group": "inside",
+   "health": 1250,
+   "takes": {
+    "explosion": 0.5,
+    "blunt": 0.01,
+    "stab": 0.02,
+    "bullet": 0.0001
+   }
+  },
+  {
+   "id": "locker",
+   "group": "inside",
+   "health": 500,
+   "takes": {
+    "explosion": 1,
+    "blunt": 0.5,
+    "stab": 0.5,
+    "bullet": 0.1
+   }
+  },
+  {
+   "id": "box.wooden.large",
+   "group": "inside",
+   "health": 300,
+   "takes": {
+    "explosion": 1,
+    "blunt": 0.5,
+    "stab": 0.5,
+    "bullet": 0.1
+   }
+  }
+ ]
+}

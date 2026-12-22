@@ -39,8 +39,8 @@ describe('crafting', () => {
   });
 
   it('adds chances to the recycling result', () => {
-    // 2 springs for sure plus one more in 40 % of cases
-    expect(recycleYield(get('rifle.ak'), 10).get('metalspring')).toBeCloseTo(24);
+    // a rifle body in half of the cases
+    expect(recycleYield(get('rifle.ak'), 10).get('riflebody')).toBeCloseTo(5);
   });
 
   it('shows sulfur first', () => {

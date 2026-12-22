@@ -16,7 +16,7 @@ function OldItemLink() {
 /** Item data is large, so it loads only when a section that needs it is opened. */
 const loadItems = () => import('@/features/items/routes');
 
-const moved = new Set(['items', 'info']);
+const moved = new Set(['items', 'info', 'raid']);
 
 export const routes: RouteObject[] = [
   {
@@ -41,6 +41,10 @@ export const routes: RouteObject[] = [
             children: [{ path: ':id', lazy: async () => ({ Component: (await loadItems()).LootDetail }) }],
           },
           { path: 'item/:id', element: <OldItemLink /> },
+          {
+            path: 'raid',
+            lazy: async () => ({ Component: (await import('@/features/raid/RaidPage')).RaidPage }),
+          },
           { path: 'info', element: <InfoPage /> },
           ...SECTIONS.filter((section) => !moved.has(section)).map((section) => ({
             path: section,
