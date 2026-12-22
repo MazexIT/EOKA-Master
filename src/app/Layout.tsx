@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { LANGUAGES, useI18n } from '@/i18n';
 import { Icon } from '@/ui/Icon';
 import styles from './Layout.module.css';
@@ -14,7 +14,8 @@ export function Layout() {
   const main = useRef<HTMLElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
 
-  const current = SECTIONS.find((section) => pathname.split('/')[1] === section);
+  const root = pathname.split('/')[1];
+  const current = SECTIONS.find((section) => section === (root === 'loot' ? 'items' : root));
   const inMore = current !== undefined && MORE_SECTIONS.includes(current);
 
   useEffect(() => {
@@ -24,14 +25,13 @@ export function Layout() {
 
   useEffect(() => {
     sheet.current?.close();
-    window.scrollTo(0, 0);
   }, [pathname]);
 
   const link = (section: Section) => (
-    <NavLink key={section} to={`/${section}`}>
+    <Link key={section} to={`/${section}`} aria-current={section === current ? 'page' : undefined}>
       <Icon name={section} />
       <span>{t(`tab_${section}`)}</span>
-    </NavLink>
+    </Link>
   );
 
   return (
@@ -91,6 +91,7 @@ export function Layout() {
           {t('close')}
         </button>
       </dialog>
+      <ScrollRestoration />
     </>
   );
 }

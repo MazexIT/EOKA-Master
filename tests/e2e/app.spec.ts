@@ -64,7 +64,7 @@ test('damaged saved data does not break the app and can be reset', async ({ page
 test('phone menu opens the other sections', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'the bottom bar exists only on phones');
   await page.goto('/#/items');
-  await page.getByRole('button', { name: 'Ще' }).click();
+  await page.getByRole('button', { name: 'Ще', exact: true }).click();
   await page.getByRole('dialog').getByRole('link', { name: 'Монументи' }).click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Монументи');

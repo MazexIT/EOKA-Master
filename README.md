@@ -39,6 +39,12 @@ The first browser test run needs `npx playwright install chromium`.
 - Text is rendered through React only. Raw HTML is blocked by a lint rule.
 - Every translation key must exist in all three languages; TypeScript checks this.
 
+## Game data
+
+`src/data` holds items, loot and our own icons. Names, recipes and drop chances come from the official
+[Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Item descriptions are left out because that text
+belongs to Facepunch. `src/lib/gameData.test.ts` checks the files.
+
 ## Licence
 
 The code is under the [MIT licence](LICENSE). Rust belongs to Facepunch Studios, see [NOTICE](NOTICE).

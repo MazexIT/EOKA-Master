@@ -4,3 +4,4 @@ _source
 package-lock.json
 test-results
 playwright-report
+src/data

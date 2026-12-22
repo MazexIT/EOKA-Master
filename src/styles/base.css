@@ -97,3 +97,84 @@ p {
     animation: none !important;
   }
 }
+.button.small {
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.panel.wide {
+  justify-items: stretch;
+}
+.small-text {
+  font-size: 13px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.search,
+.field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  background: var(--inset);
+  border: 1px solid var(--line2);
+  border-radius: var(--rs);
+  /* smaller text makes iPhones zoom in on focus */
+  font-size: 16px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+  width: 190px;
+}
+.field label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.field input[aria-invalid='true'] {
+  border-color: var(--rust);
+}
+.field-error {
+  color: var(--sulfur2);
+  font-size: 13px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  align-self: end;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--sulfur);
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.table th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
