@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Section } from '@/app/sections';
 
-const paths: Record<Section | 'more', ReactNode> = {
+const paths: Record<Section | 'more' | 'search', ReactNode> = {
   items: (
     <>
       <rect x="3.5" y="5.5" width="17" height="13" rx="1" />
@@ -58,6 +58,12 @@ const paths: Record<Section | 'more', ReactNode> = {
     <>
       <path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" />
       <path d="M5 17a3 3 0 0 1 3-3h10.5" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.5 15.5L21 21" />
     </>
   ),
   more: (

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { LANGUAGES, useI18n } from '@/i18n';
 import { Icon } from '@/ui/Icon';
+import { Spark } from '@/ui/Spark';
 import styles from './Layout.module.css';
 import { PRIMARY_SECTIONS, SECTIONS, type Section } from './sections';
 
@@ -28,7 +29,13 @@ export function Layout() {
   }, [pathname]);
 
   const link = (section: Section) => (
-    <Link key={section} to={`/${section}`} aria-current={section === current ? 'page' : undefined}>
+    <Link
+      key={section}
+      to={`/${section}`}
+      viewTransition
+      aria-current={section === current ? 'page' : undefined}
+    >
+      <span className={styles.mark} />
       <Icon name={section} />
       <span>{t(`tab_${section}`)}</span>
     </Link>
@@ -40,10 +47,10 @@ export function Layout() {
         {t('skip')}
       </button>
       <header className={styles.top}>
-        <div className={styles.brand}>
-          <b>EOKA Master</b>
-          <span>{t('brand_sub')}</span>
-        </div>
+        <Link className={styles.brand} to="/items" viewTransition title={t('brand_sub')}>
+          <Spark />
+          EOKA Master
+        </Link>
         <div className={styles.languages} role="group" aria-label={t('language')}>
           {LANGUAGES.map((code) => (
             <button

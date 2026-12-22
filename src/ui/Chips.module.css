@@ -1,30 +1,31 @@
 .chips {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
-  padding: 3px;
-  margin: -3px;
   scrollbar-width: none;
+  /* focus outlines need room inside a scrolling row */
+  padding: 3px 28px 3px 3px;
+  margin: -3px;
+  mask-image: linear-gradient(to left, transparent, #000 36px);
 }
 .chips button {
   flex: none;
-  min-height: 36px;
-  padding: 6px 12px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  min-height: 40px;
+  padding: 4px 14px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
   color: var(--muted);
-  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--quick),
+    color var(--quick);
+}
+.chips button:hover {
+  color: var(--text);
 }
 .chips button[aria-pressed='true'] {
-  background: var(--sulfur);
-  border-color: var(--sulfur);
-  color: var(--ink);
-  font-weight: 600;
-}
-@media (min-width: 1000px) {
-  .chips {
-    flex-wrap: wrap;
-  }
+  background: var(--accent);
+  color: var(--accent-ink);
 }

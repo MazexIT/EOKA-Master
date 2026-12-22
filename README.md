@@ -49,3 +49,5 @@ belongs to Facepunch. `src/lib/gameData.test.ts` checks the files.
 ## Licence
 
 The code is under the [MIT licence](LICENSE). Rust belongs to Facepunch Studios, see [NOTICE](NOTICE).
+
+The interface font is [Commissioner](https://github.com/kosbarts/Commissioner), used under the SIL Open Font License 1.1.

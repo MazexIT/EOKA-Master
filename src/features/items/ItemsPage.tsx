@@ -1,18 +1,18 @@
 import { useDeferredValue, useState } from 'react';
-import { Link, NavLink, Outlet, useMatch } from 'react-router';
+import { Link, Outlet, useMatch } from 'react-router';
 import { z } from 'zod';
 import { useI18n } from '@/i18n';
 import { CATEGORIES } from '@/lib/gameData';
-import { findItems, hasTiers, TIERS, tierOf } from '@/lib/itemSearch';
+import { findItems, hasTiers, TIERS } from '@/lib/itemSearch';
 import { createStore } from '@/lib/storage';
 import { useStore } from '@/lib/useStore';
 import { Chips } from '@/ui/Chips';
-import { ItemIcon } from '@/ui/ItemIcon';
+import { ItemGrid } from './ItemGrid';
 import styles from './Items.module.css';
 import { SearchField } from './SearchField';
 import { SectionSwitch } from './SectionSwitch';
 
-const PAGE = 100;
+const PAGE = 120;
 
 const filterStore = createStore(
   'items',
@@ -21,7 +21,7 @@ const filterStore = createStore(
 );
 
 export function ItemsPage() {
-  const { t, localName, language } = useI18n();
+  const { t } = useI18n();
   const [filter, setFilter] = useStore(filterStore);
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(PAGE);
@@ -70,28 +70,7 @@ export function ItemsPage() {
           />
         )}
         {found.length === 0 && <p className="muted">{t('nothing_found')}</p>}
-        <ul className={styles.list}>
-          {found.slice(0, limit).map((item) => {
-            const tier = tierOf(item);
-            const name = localName(item.name);
-            return (
-              <li key={item.id}>
-                <NavLink to={`/items/${encodeURIComponent(item.id)}`}>
-                  <ItemIcon id={item.id} />
-                  <span className={styles.names}>
-                    <b>{name}</b>
-                    <small>
-                      {language === 'en' || name === item.name.en ? t(`cat_${item.category}`) : item.name.en}
-                    </small>
-                  </span>
-                  {typeof tier === 'number' && tier > 0 && (
-                    <span className={styles.tag}>{t(`tier_${tier as 1 | 2 | 3}`)}</span>
-                  )}
-                </NavLink>
-              </li>
-            );
-          })}
-        </ul>
+        <ItemGrid items={found.slice(0, limit)} />
         {found.length > limit && (
           <button
             type="button"
@@ -104,12 +83,10 @@ export function ItemsPage() {
           </button>
         )}
       </section>
-      <div className={styles.detailPane}>
-        {detailOpen && (
-          <Link className={`button small ${styles.back}`} to="/items">
-            ← {t('back')}
-          </Link>
-        )}
+      <div className={styles.detailPane} hidden={!detailOpen}>
+        <Link className={`button small ${styles.back}`} to="/items" viewTransition>
+          ← {t('back')}
+        </Link>
         <Outlet />
       </div>
     </div>

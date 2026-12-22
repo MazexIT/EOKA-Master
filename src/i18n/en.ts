@@ -40,11 +40,6 @@ export const en: Messages = {
   all: 'All',
   nothing_found: 'Nothing found. Try the English name, slang or item ID.',
   show_more: 'Show {n} more',
-  pick_item: 'Pick an item',
-  pick_item_text:
-    'You will see the recipe, where it drops and how often, recycling, research and what uses it.',
-  pick_source: 'Pick a crate or NPC',
-  pick_source_text: 'We will list everything it can drop, with amounts and chances.',
   back: 'Back',
   stack: 'Stack',
   despawn: 'Despawns in',
@@ -138,4 +133,5 @@ export const en: Messages = {
   quantity_bad: 'Enter a whole number from 1.',
   loading: 'Loading…',
   data_date: 'Data from the official Rust Wiki, February 2026. Workbench recipes: November 2026.',
+  view_category: 'Category',
 };

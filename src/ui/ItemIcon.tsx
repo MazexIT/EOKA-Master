@@ -21,7 +21,13 @@ function Drawing({ id }: { id: string }) {
   return <img src={`data:image/svg+xml,${encodeURIComponent(svg)}`} alt="" loading="lazy" />;
 }
 
-export function ItemIcon({ id, size = 'small' }: { id: string; size?: 'tiny' | 'small' | 'large' }) {
+export function ItemIcon({
+  id,
+  size = 'small',
+}: {
+  id: string;
+  size?: 'tiny' | 'small' | 'medium' | 'large';
+}) {
   return (
     <span className={`${styles.icon} ${styles[size]}`}>
       <Suspense>

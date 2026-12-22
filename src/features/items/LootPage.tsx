@@ -9,7 +9,7 @@ import { SearchField } from './SearchField';
 import { SectionSwitch } from './SectionSwitch';
 
 export function LootPage() {
-  const { t, localName, compare, language } = useI18n();
+  const { t, localName, compare } = useI18n();
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<LootKind | 'all'>('all');
   const detailOpen = useMatch('/loot/:id') !== null;
@@ -20,11 +20,7 @@ export function LootPage() {
     .filter((source) =>
       [...Object.values(source.name), source.id].some((name) => normalize(name).includes(text)),
     )
-    .sort(
-      (a, b) =>
-        LOOT_KINDS.indexOf(a.kind) - LOOT_KINDS.indexOf(b.kind) ||
-        compare(localName(a.name), localName(b.name)),
-    );
+    .sort((a, b) => compare(localName(a.name), localName(b.name)));
 
   return (
     <div className={styles.page} data-detail={detailOpen}>
@@ -42,25 +38,33 @@ export function LootPage() {
           onChange={setKind}
         />
         {found.length === 0 && <p className="muted">{t('nothing_found')}</p>}
-        <ul className={styles.list}>
-          {found.map((source) => (
-            <li key={source.id}>
-              <NavLink to={`/loot/${encodeURIComponent(source.id)}`}>
-                <span className={styles.names}>
-                  <b>{localName(source.name)}</b>
-                  <small>{language === 'en' ? t(`kind_${source.kind}`) : source.name.en}</small>
-                </span>
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+        {LOOT_KINDS.map((group) => {
+          const sources = found.filter((source) => source.kind === group);
+          if (sources.length === 0) return null;
+          return (
+            <section key={group} className={styles.group}>
+              <h2>{t(`kind_${group}`)}</h2>
+              <ul className={styles.sources}>
+                {sources.map((source) => (
+                  <li key={source.id}>
+                    <NavLink
+                      to={`/loot/${encodeURIComponent(source.id)}`}
+                      viewTransition
+                      title={source.name.en}
+                    >
+                      {localName(source.name)}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </section>
-      <div className={styles.detailPane}>
-        {detailOpen && (
-          <Link className={`button small ${styles.back}`} to="/loot">
-            ← {t('back')}
-          </Link>
-        )}
+      <div className={styles.detailPane} hidden={!detailOpen}>
+        <Link className={`button small ${styles.back}`} to="/loot" viewTransition>
+          ← {t('back')}
+        </Link>
         <Outlet />
       </div>
     </div>

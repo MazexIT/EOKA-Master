@@ -7,10 +7,8 @@ export function MovingPage({ section }: { section: Section }) {
   return (
     <div className="stack">
       <h1>{t(`tab_${section}`)}</h1>
-      <div className="panel">
-        <h2>{t('moving_title')}</h2>
-        <p className="muted">{t('moving_text')}</p>
-      </div>
+      <h2>{t('moving_title')}</h2>
+      <p className="muted">{t('moving_text')}</p>
     </div>
   );
 }

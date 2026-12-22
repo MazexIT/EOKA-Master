@@ -5,12 +5,14 @@ import { gameTerm } from '@/i18n/gameTerms';
 import { getDrops, getItem, getUses, type Item } from '@/lib/gameData';
 import { CopyButton } from '@/ui/CopyButton';
 import { ItemIcon } from '@/ui/ItemIcon';
+import { Fact } from './Fact';
 import { ChanceTable } from './ChanceTable';
 import { CraftPanel } from './CraftPanel';
-import { ItemChips } from './ItemChips';
+import { ItemSlots } from './ItemSlots';
 import styles from './Items.module.css';
 import { RecyclePanel } from './RecyclePanel';
 import { SimpleTable } from './SimpleTable';
+import { iconTransition } from './transition';
 import { useItemNames } from './useItemNames';
 
 export function ItemDetail() {
@@ -24,38 +26,25 @@ function ItemArticle({ item }: { item: Item }) {
   const { fullName, shortName } = useItemNames();
   const drops = getDrops(item.id);
   const uses = getUses(item.id);
-  const itemLink = (id: string) => <Link to={`/items/${encodeURIComponent(id)}`}>{shortName(id)}</Link>;
+  const itemLink = (id: string) => (
+    <Link to={`/items/${encodeURIComponent(id)}`} viewTransition>
+      {shortName(id)}
+    </Link>
+  );
   const pairs = (rows: [string, string][]) =>
     rows.map(([label, value]) => [gameTerm(label, language), value]);
 
   return (
-    <article className="stack">
+    <article className={styles.article}>
       <header className={styles.header}>
-        <ItemIcon id={item.id} size="large" />
-        <div>
+        <span className={styles.portrait}>
+          <span style={iconTransition(item.id)}>
+            <ItemIcon id={item.id} size="large" />
+          </span>
+        </span>
+        <div className={styles.headerText}>
           <h1>{localName(item.name)}</h1>
           {localName(item.name) !== item.name.en && <p className="muted">{item.name.en}</p>}
-          <p className={styles.tags}>
-            <span className={styles.tag}>{t(`cat_${item.category}`)}</span>
-            {item.stack && (
-              <span className={styles.tag}>
-                {t('stack')}: {number(item.stack)}
-              </span>
-            )}
-            {item.despawn && (
-              <span className={styles.tag}>
-                {t('despawn')}: {duration(item.despawn)}
-              </span>
-            )}
-            {(['uses', 'makes', 'capacity'] as const).map((kind) => {
-              const power = item.power?.[kind];
-              return power ? (
-                <span key={kind} className={styles.tag}>
-                  {t(`power_${kind}`)}: {number(power)} {kind === 'capacity' ? 'rWm' : 'rW'}
-                </span>
-              ) : null;
-            })}
-          </p>
           <div className="row">
             <CopyButton text={String(item.gameId)} label={t('copy_id')} />
             <CopyButton text={item.id} label={t('copy_name')} />
@@ -63,9 +52,23 @@ function ItemArticle({ item }: { item: Item }) {
         </div>
       </header>
 
+      <dl className={styles.facts}>
+        <Fact label={t('view_category')}>{t(`cat_${item.category}`)}</Fact>
+        {item.stack && <Fact label={t('stack')}>{number(item.stack)}</Fact>}
+        {item.despawn && <Fact label={t('despawn')}>{duration(item.despawn)}</Fact>}
+        {(['uses', 'makes', 'capacity'] as const).map((kind) => {
+          const power = item.power?.[kind];
+          return power ? (
+            <Fact key={kind} label={t(`power_${kind}`)}>
+              {number(power)} {kind === 'capacity' ? 'rWm' : 'rW'}
+            </Fact>
+          ) : null;
+        })}
+      </dl>
+
       {item.craft && <CraftPanel recipe={item.craft} />}
 
-      <section className="panel wide">
+      <section>
         <h2>{t('where_drops')}</h2>
         {drops.length > 0 ? (
           <>
@@ -75,7 +78,11 @@ function ItemArticle({ item }: { item: Item }) {
                 key: source.id,
                 amount,
                 chance,
-                label: <Link to={`/loot/${encodeURIComponent(source.id)}`}>{localName(source.name)}</Link>,
+                label: (
+                  <Link to={`/loot/${encodeURIComponent(source.id)}`} viewTransition>
+                    {localName(source.name)}
+                  </Link>
+                ),
               }))}
             />
             <p className="muted small-text">{t('chance_note')}</p>
@@ -94,29 +101,23 @@ function ItemArticle({ item }: { item: Item }) {
       {item.recycle && <RecyclePanel item={item} />}
 
       {item.research && (
-        <section className="panel">
+        <section>
           <h2>{t('research')}</h2>
           <dl className={styles.facts}>
             {item.research.table && (
-              <>
-                <dt>{t('research_table')}</dt>
-                <dd>
-                  {number(item.research.table)} · {shortName('scrap')}
-                </dd>
-              </>
+              <Fact label={t('research_table')}>
+                {number(item.research.table)} {shortName('scrap').toLowerCase()}
+              </Fact>
             )}
             {item.research.workbench && (
-              <>
-                <dt>{t('tech_tree')}</dt>
-                <dd>
-                  {item.research.workbench === 'engineering'
-                    ? t('tech_engineering')
-                    : t('tech_workbench', {
-                        n: item.research.workbench,
-                        cur: t(`blueprint_${item.research.workbench as 1 | 2 | 3}`),
-                      })}
-                </dd>
-              </>
+              <Fact label={t('tech_tree')}>
+                {item.research.workbench === 'engineering'
+                  ? t('tech_engineering')
+                  : t('tech_workbench', {
+                      n: item.research.workbench,
+                      cur: t(`blueprint_${item.research.workbench as 1 | 2 | 3}`),
+                    })}
+              </Fact>
             )}
           </dl>
           {item.research.known && <p>{t('known_default')}</p>}
@@ -125,7 +126,7 @@ function ItemArticle({ item }: { item: Item }) {
       )}
 
       {item.smelting && (
-        <section className="panel wide">
+        <section>
           <h2>{t('smelting')}</h2>
           <SimpleTable
             head={[t('station'), t('output'), t('seconds_per_unit'), t('wood_per_unit')]}
@@ -140,7 +141,7 @@ function ItemArticle({ item }: { item: Item }) {
       )}
 
       {item.processes && (
-        <section className="panel wide">
+        <section>
           <h2>{t('processes')}</h2>
           <SimpleTable
             head={[t('input'), t('output'), t('amount'), t('seconds')]}
@@ -155,26 +156,29 @@ function ItemArticle({ item }: { item: Item }) {
       )}
 
       {item.ammo && (
-        <section className="panel wide">
+        <section>
           <h2>{t('ammo')}</h2>
           <SimpleTable
             head={[t('ammo_type'), t('damage'), 'DPS', t('velocity'), t('headshot')]}
-            rows={item.ammo.map(([id, ...values]) => [itemLink(id), ...values])}
+            rows={item.ammo.map(([id, ...values]) => [
+              itemLink(id),
+              ...values.map((value) => (/^\d+(\.\d+)?$/.test(value) ? decimal(Number(value)) : value)),
+            ])}
           />
         </section>
       )}
 
       {item.fits && (
-        <section className="panel">
+        <section>
           <h2>{t('fits')}</h2>
-          <ItemChips entries={item.fits.map((id) => ({ id }))} />
+          <ItemSlots entries={item.fits.map((id) => ({ id }))} />
         </section>
       )}
 
       {(['stats', 'protection', 'effects'] as const).map((kind) => {
         const rows = item[kind];
         return rows ? (
-          <section key={kind} className="panel wide">
+          <section key={kind}>
             <h2>{t(kind)}</h2>
             <SimpleTable rows={pairs(rows)} />
           </section>
@@ -182,7 +186,7 @@ function ItemArticle({ item }: { item: Item }) {
       })}
 
       {item.buffs && (
-        <section className="panel wide">
+        <section>
           <h2>{t('buffs')}</h2>
           <SimpleTable
             rows={item.buffs.map(([label = '', ...values]) => [gameTerm(label, language), ...values])}
@@ -191,11 +195,11 @@ function ItemArticle({ item }: { item: Item }) {
       )}
 
       {uses.length > 0 && (
-        <section className="panel">
+        <section>
           <h2>
             {t('used_in')} ({uses.length})
           </h2>
-          <ItemChips entries={uses.map((use) => ({ id: use.item.id, note: `×${number(use.quantity)}` }))} />
+          <ItemSlots entries={uses.map((use) => ({ id: use.item.id, note: `×${number(use.quantity)}` }))} />
         </section>
       )}
       <p className="muted small-text">{t('data_date')}</p>

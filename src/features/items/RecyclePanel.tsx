@@ -3,15 +3,15 @@ import { useI18n } from '@/i18n';
 import { recycleYield, sortTotals } from '@/lib/crafting';
 import type { Item } from '@/lib/gameData';
 import { QuantityField } from '@/ui/QuantityField';
-import { ItemChips } from './ItemChips';
+import { ItemSlots } from './ItemSlots';
 
 export function RecyclePanel({ item }: { item: Item }) {
   const { t, number, decimal } = useI18n();
   const [quantity, setQuantity] = useState(10);
   return (
-    <section className="panel">
+    <section>
       <h2>{t('recycle')}</h2>
-      <ItemChips
+      <ItemSlots
         entries={(item.recycle ?? []).map(([id, amount, chance]) => ({
           id,
           amount: number(amount),
@@ -20,7 +20,7 @@ export function RecyclePanel({ item }: { item: Item }) {
       />
       <QuantityField label={t('recycle_how_many')} initial={10} onChange={setQuantity} />
       <p className="muted">{t('recycle_expected')}</p>
-      <ItemChips
+      <ItemSlots
         entries={sortTotals(recycleYield(item, quantity)).map(([id, amount]) => ({
           id,
           amount: `≈${decimal(amount)}`,

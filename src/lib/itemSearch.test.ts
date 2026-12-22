@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { items } from './gameData';
 import { findItems, tierOf } from './itemSearch';
 
 const search = (query: string) => findItems({ query, category: 'all', tier: 'all' }).map((item) => item.id);
@@ -15,6 +16,13 @@ describe('item search', () => {
     ['  РАКЕТА ', 'ammo.rocket.basic'],
   ])('finds %s', (query, expected) => {
     expect(search(query)[0]).toBe(expected);
+  });
+
+  it('opens with well-known items and still lists all of them once', () => {
+    const all = search('');
+    expect(all[0]).toBe('explosive.timed');
+    expect(new Set(all).size).toBe(items.length);
+    expect(all).toHaveLength(items.length);
   });
 
   it('returns nothing for nonsense', () => {

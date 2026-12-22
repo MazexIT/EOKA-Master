@@ -3,7 +3,8 @@ import { useI18n } from '@/i18n';
 import { planCraft, sortTotals } from '@/lib/crafting';
 import type { Recipe } from '@/lib/gameData';
 import { QuantityField } from '@/ui/QuantityField';
-import { ItemChips } from './ItemChips';
+import { Fact } from './Fact';
+import { ItemSlots } from './ItemSlots';
 import styles from './Items.module.css';
 
 export function CraftPanel({ recipe }: { recipe: Recipe }) {
@@ -16,12 +17,11 @@ export function CraftPanel({ recipe }: { recipe: Recipe }) {
     <section className="panel">
       <h2>{t('craft')}</h2>
       <dl className={styles.facts}>
-        <dt>{t('workbench')}</dt>
-        <dd>{recipe.workbench ? t('workbench_n', { n: recipe.workbench }) : t('workbench_none')}</dd>
-        <dt>{t('makes')}</dt>
-        <dd>{number(recipe.makes)}</dd>
-        <dt>{t('craft_time')}</dt>
-        <dd>{duration(recipe.seconds)}</dd>
+        <Fact label={t('workbench')}>
+          {recipe.workbench ? t('workbench_n', { n: recipe.workbench }) : t('workbench_none')}
+        </Fact>
+        <Fact label={t('makes')}>{number(recipe.makes)}</Fact>
+        <Fact label={t('craft_time')}>{duration(recipe.seconds)}</Fact>
       </dl>
       <div className="row">
         <QuantityField label={t('how_many')} initial={recipe.makes} onChange={setWanted} />
@@ -40,7 +40,7 @@ export function CraftPanel({ recipe }: { recipe: Recipe }) {
         {t('crafts_count', { c: number(plan.crafts), got: number(plan.made) })} {t('time_total')}{' '}
         {duration(plan.seconds)}
       </p>
-      <ItemChips
+      <ItemSlots
         entries={(toRaw ? sortTotals(plan.raw) : [...plan.ingredients]).map(([id, quantity]) => ({
           id,
           amount: number(Math.ceil(quantity - 1e-9)),

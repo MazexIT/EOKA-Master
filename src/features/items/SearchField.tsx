@@ -1,4 +1,6 @@
 import { useI18n } from '@/i18n';
+import { Icon } from '@/ui/Icon';
+import styles from './Items.module.css';
 
 interface SearchFieldProps {
   hint: string;
@@ -9,16 +11,18 @@ interface SearchFieldProps {
 export function SearchField({ hint, value, onChange }: SearchFieldProps) {
   const { t } = useI18n();
   return (
-    <input
-      type="search"
-      className="search"
-      aria-label={t('search')}
-      placeholder={hint}
-      autoComplete="off"
-      value={value}
-      onChange={(event) => {
-        onChange(event.target.value);
-      }}
-    />
+    <div className={styles.search}>
+      <Icon name="search" />
+      <input
+        type="search"
+        aria-label={t('search')}
+        placeholder={hint}
+        autoComplete="off"
+        value={value}
+        onChange={(event) => {
+          onChange(event.target.value);
+        }}
+      />
+    </div>
   );
 }

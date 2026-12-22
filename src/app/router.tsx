@@ -33,18 +33,12 @@ export const routes: RouteObject[] = [
           {
             path: 'items',
             lazy: async () => ({ Component: (await loadItems()).ItemsPage }),
-            children: [
-              { index: true, lazy: async () => ({ Component: (await loadItems()).EmptyItem }) },
-              { path: ':id', lazy: async () => ({ Component: (await loadItems()).ItemDetail }) },
-            ],
+            children: [{ path: ':id', lazy: async () => ({ Component: (await loadItems()).ItemDetail }) }],
           },
           {
             path: 'loot',
             lazy: async () => ({ Component: (await loadItems()).LootPage }),
-            children: [
-              { index: true, lazy: async () => ({ Component: (await loadItems()).EmptySource }) },
-              { path: ':id', lazy: async () => ({ Component: (await loadItems()).LootDetail }) },
-            ],
+            children: [{ path: ':id', lazy: async () => ({ Component: (await loadItems()).LootDetail }) }],
           },
           { path: 'item/:id', element: <OldItemLink /> },
           { path: 'info', element: <InfoPage /> },

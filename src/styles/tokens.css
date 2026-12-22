@@ -1,30 +1,31 @@
+/* Weathered steel, bone-white text and one accent: sulfur, the resource every raid is counted in. */
 :root {
-  --bg: #1f2320;
-  --bg2: #262b27;
-  --panel: #2b302c;
-  --panel2: #343a35;
-  --inset: #1a1d1b;
-  --line: #41483f;
-  --line2: #565e53;
-  --text: #ece6d7;
-  --muted: #aca790;
-  --faint: #827e6c;
-  --sulfur: #e3bb3e;
-  --sulfur2: #f3d36d;
-  --ink: #1d1a0f;
-  --rust: #d0623a;
-  --ok: #8fbb67;
-  --info: #79a9cc;
-  --twig: #cdb67d;
-  --wood: #ad7843;
-  --stone: #a7a89f;
-  --metal: #7690a2;
-  --hqm: #626c7d;
-  --r: 6px;
-  --rs: 4px;
-  --f-disp: 'Bahnschrift', 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --f-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --f-mono: ui-monospace, 'Cascadia Mono', Consolas, 'Roboto Mono', Menlo, monospace;
-  --nav-h: 62px;
-  --top-h: 54px;
+  --ground: #1c2225;
+  --raised: #252c30;
+  --slot: #2d363a;
+  --slot-hover: #384348;
+  --well: #161b1d;
+  --line: #333d41;
+  --line-strong: #55625f;
+  --text: #efe9dc;
+  --muted: #a9b1ab;
+  --accent: #ecc34a;
+  --accent-ink: #211b08;
+  --danger: #ef8f6c;
+
+  --radius: 4px;
+  --radius-large: 10px;
+  --gutter: 16px;
+  --top-height: 60px;
+  --nav-height: 64px;
+
+  --font: 'Commissioner Variable', system-ui, sans-serif;
+
+  --quick: 140ms cubic-bezier(0.2, 0, 0, 1);
+  --smooth: 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 1000px) {
+  :root {
+    --gutter: 32px;
+  }
 }

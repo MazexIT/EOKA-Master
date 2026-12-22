@@ -39,11 +39,6 @@ export const uk = {
   all: 'Усі',
   nothing_found: 'Нічого не знайдено. Спробуй англійську назву, сленг або ID.',
   show_more: 'Показати ще {n}',
-  pick_item: 'Обери предмет',
-  pick_item_text:
-    'Тут з’явиться крафт, звідки падає і з яким шансом, переробка, дослідження і де використовується.',
-  pick_source: 'Обери ящик або NPC',
-  pick_source_text: 'Покажемо все, що з нього падає, з кількістю і шансом.',
   back: 'Назад',
   stack: 'Стак',
   despawn: 'Зникає через',
@@ -137,6 +132,7 @@ export const uk = {
   quantity_bad: 'Введи ціле число від 1.',
   loading: 'Завантаження…',
   data_date: 'Дані з офіційної Rust Wiki, лютий 2026. Рецепти верстаків: листопад 2026.',
+  view_category: 'Категорія',
 };
 
 export type Messages = Record<keyof typeof uk, string>;

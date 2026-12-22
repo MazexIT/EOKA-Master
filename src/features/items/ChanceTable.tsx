@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useI18n } from '@/i18n';
 import styles from './Items.module.css';
 
@@ -30,7 +30,10 @@ export function ChanceTable({ heading, rows }: ChanceTableProps) {
             <td className="numeric">{row.amount}</td>
             <td className="numeric">
               {decimal(row.chance)}%
-              <span className={styles.bar} style={{ width: `${String((100 * row.chance) / highest)}%` }} />
+              <span
+                className={styles.bar}
+                style={{ '--share': `${String((100 * row.chance) / highest)}%` } as CSSProperties}
+              />
             </td>
           </tr>
         ))}

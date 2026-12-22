@@ -1,0 +1,36 @@
+.gun {
+  position: relative;
+  display: grid;
+}
+.sparks {
+  position: absolute;
+  top: 38%;
+  right: 0;
+  pointer-events: none;
+}
+.sparks i {
+  position: absolute;
+  width: 26px;
+  height: 2px;
+  transform-origin: 0 50%;
+}
+.sparks i::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  opacity: 0;
+  animation: fly 380ms cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+@keyframes fly {
+  from {
+    opacity: 1;
+    translate: 0;
+  }
+  to {
+    opacity: 0;
+    translate: 24px;
+  }
+}

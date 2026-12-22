@@ -1,4 +1,4 @@
-import { items, type Category, type Item } from './gameData';
+import { getItem, items, type Category, type Item } from './gameData';
 
 export const normalize = (text: string) =>
   text.toLowerCase().replaceAll('ё', 'е').replace(/[’ʼ`]/g, "'").trim();
@@ -40,6 +40,35 @@ const TIER_CATEGORIES: ReadonlySet<Category> = new Set([
 ]);
 export const hasTiers = (category: Category) => TIER_CATEGORIES.has(category);
 
+/** What players look up most opens the list. Everything else follows alphabetically. */
+const FIRST = [
+  'explosive.timed',
+  'ammo.rocket.basic',
+  'explosive.satchel',
+  'ammo.rifle.explosive',
+  'rifle.ak',
+  'rifle.lr300',
+  'smg.mp5',
+  'rifle.semiauto',
+  'pistol.eoka',
+  'metal.facemask',
+  'metal.plate.torso',
+  'hazmatsuit',
+  'syringe.medical',
+  'autoturret',
+  'workbench3',
+  'furnace',
+  'sulfur',
+  'gunpowder',
+  'metal.refined',
+  'scrap',
+];
+const isFirst = new Set(FIRST);
+const openingList = [
+  ...FIRST.map(getItem).filter((item) => item !== undefined),
+  ...items.filter((item) => !isFirst.has(item.id)),
+];
+
 export interface ItemFilter {
   query: string;
   category: Category | 'all';
@@ -49,6 +78,7 @@ export interface ItemFilter {
 export function findItems({ query, category, tier }: ItemFilter): Item[] {
   const text = normalize(query);
   const useTiers = category !== 'all' && hasTiers(category);
+  if (!text && category === 'all') return openingList;
   const pool = index.filter(
     ({ item }) =>
       (category === 'all' || item.category === category) &&

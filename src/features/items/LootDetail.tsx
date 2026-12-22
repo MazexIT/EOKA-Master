@@ -14,20 +14,20 @@ export function LootDetail() {
   if (!source) return <NotFoundPage />;
 
   return (
-    <article className="stack">
-      <header>
+    <article className={styles.article}>
+      <header className={styles.headerText}>
         <h1>{localName(source.name)}</h1>
         {language !== 'en' && source.name.en !== localName(source.name) && (
           <p className="muted">{source.name.en}</p>
         )}
-        <p className={styles.tags}>
-          <span className={styles.tag}>{t(`kind_${source.kind}`)}</span>
-          {source.slots && (
-            <span className={styles.tag}>
-              {t('slots')}: {source.slots}
-            </span>
-          )}
-          <span className={styles.tag}>{t('items_count', { n: source.loot.length })}</span>
+        <p className="muted">
+          {[
+            t(`kind_${source.kind}`),
+            source.slots && `${t('slots')}: ${source.slots}`,
+            t('items_count', { n: source.loot.length }),
+          ]
+            .filter(Boolean)
+            .join(', ')}
         </p>
       </header>
       <ChanceTable
@@ -39,7 +39,7 @@ export function LootDetail() {
             amount,
             chance,
             label: (
-              <Link className={styles.rowLink} to={`/items/${encodeURIComponent(id)}`}>
+              <Link className={styles.rowLink} to={`/items/${encodeURIComponent(id)}`} viewTransition>
                 <ItemIcon id={id} size="tiny" />
                 {fullName(id)}
               </Link>
