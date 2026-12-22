@@ -26,4 +26,18 @@ export default defineConfig([
       ],
     },
   },
+  {
+    // Pages stay independent: whatever two of them need lives in src/ui or src/lib.
+    files: ['src/features/**', 'src/ui/**', 'src/lib/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: ['@/features/*', '@/features/**'], message: 'Move shared code to src/ui or src/lib.' },
+          ],
+        },
+      ],
+    },
+  },
 ]);

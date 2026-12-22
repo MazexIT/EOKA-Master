@@ -1,0 +1,49 @@
+.slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 8px;
+}
+.slots a {
+  display: grid;
+  gap: 5px;
+  width: 78px;
+  text-decoration: none;
+}
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 78px;
+  padding-bottom: 16px;
+  background: var(--slot);
+  border-radius: var(--radius);
+  transition: background-color var(--quick);
+}
+.slots a:hover .slot {
+  background: var(--slot-hover);
+}
+.slot b {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  font: 700 15px/1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.slot small {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.slotName {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

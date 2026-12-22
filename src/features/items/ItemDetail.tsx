@@ -9,12 +9,12 @@ import { ItemIcon } from '@/ui/ItemIcon';
 import { Fact } from './Fact';
 import { ChanceTable } from './ChanceTable';
 import { CraftPanel } from './CraftPanel';
-import { ItemSlots } from './ItemSlots';
+import { ItemSlots } from '@/ui/ItemSlots';
 import styles from './Items.module.css';
 import { RecyclePanel } from './RecyclePanel';
 import { SimpleTable } from './SimpleTable';
 import { iconTransition } from './transition';
-import { useItemNames } from './useItemNames';
+import { useItemNames } from '@/ui/useItemNames';
 
 export function ItemDetail() {
   const item = getItem(useParams().id ?? '');

@@ -3,7 +3,7 @@ import { useI18n } from '@/i18n';
 import { recycleYield, sortTotals } from '@/lib/crafting';
 import type { Item } from '@/lib/gameData';
 import { QuantityField } from '@/ui/QuantityField';
-import { ItemSlots } from './ItemSlots';
+import { ItemSlots } from '@/ui/ItemSlots';
 
 export function RecyclePanel({ item }: { item: Item }) {
   const { t, number, decimal } = useI18n();

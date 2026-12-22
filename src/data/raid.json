@@ -78,6 +78,15 @@
    }
   },
   {
+   "id": "floor.ladder.hatch.toptier",
+   "group": "doors",
+   "health": 1000,
+   "takes": {
+    "explosion": 0.8,
+    "blunt": 0.05
+   }
+  },
+  {
    "id": "wall.frame.shopfront.metal",
    "group": "doors",
    "health": 750,

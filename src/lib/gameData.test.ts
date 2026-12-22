@@ -93,4 +93,23 @@ describe('game data files', () => {
     expect(items.filter((item) => !icons[item.id])).toEqual([]);
     expect(Object.values(icons).filter((svg) => /<script|on\w+=|href/i.test(svg))).toEqual([]);
   });
+
+  it('follow the November 2026 blueprint system', () => {
+    expect(items.some((item) => /(basic|advanced)blueprintfragment/.test(item.id))).toBe(false);
+    const bookSources = lootSources.filter((source) => source.loot.some(([id]) => id === 'blueprintbook'));
+    expect(bookSources.map((source) => source.id).sort()).toEqual([
+      'elite-crate',
+      'locked-crate',
+      'locked-crate-ghost-ship',
+      'locked-crate-oil-rig',
+      'underwater-labs-elite-crate',
+    ]);
+  });
+
+  it('list each item once per source', () => {
+    const repeated = lootSources.filter(
+      (source) => new Set(source.loot.map(([id]) => id)).size !== source.loot.length,
+    );
+    expect(repeated.map((source) => source.id)).toEqual([]);
+  });
 });

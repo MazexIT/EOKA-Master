@@ -38,4 +38,12 @@ describe('item search', () => {
   it('ignores the workbench where it makes no sense', () => {
     expect(findItems({ query: '', category: 'resources', tier: 3 }).length).toBeGreaterThan(0);
   });
+
+  it('shows the thing itself before its upgrades and variants', () => {
+    const first = (query: string) => findItems({ query, category: 'all', tier: 'all' })[0]?.id;
+    expect(first('верстак')).toBe('workbench1');
+    expect(first('люк')).toBe('floor.ladder.hatch');
+    expect(first('вогнемет')).toBe('flamethrower');
+    expect(first('узі')).toBe('smg.uzi');
+  });
 });

@@ -1,0 +1,84 @@
+/* The inventory grid. A tile is a link on the Items page and a button wherever things are picked. */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile-width, 104px), 1fr));
+  gap: 6px;
+}
+.grid li {
+  position: relative;
+  display: grid;
+}
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 4px;
+  padding: 18px 6px 10px;
+  background: var(--raised);
+  border: 0;
+  border-radius: var(--radius);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--quick);
+}
+.tile:hover {
+  background: var(--slot-hover);
+}
+.tile img {
+  transition: scale var(--smooth);
+}
+.tile:hover img {
+  scale: 1.1;
+}
+.tile:active img {
+  scale: 0.94;
+}
+.tile[aria-current='page'],
+.picked .tile {
+  background: var(--slot-hover);
+  box-shadow: inset 0 -3px 0 0 var(--accent-text);
+}
+.name {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.corner {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.count {
+  position: absolute;
+  top: 5px;
+  right: 9px;
+  color: var(--accent-text);
+  font-size: 19px;
+  font-weight: 750;
+  animation: pop 220ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes pop {
+  from {
+    scale: 0.5;
+  }
+}
+.minus {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--tile-width, 118px), 1fr));
+  }
+}

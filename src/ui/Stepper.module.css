@@ -1,0 +1,26 @@
+.step {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.step:hover {
+  color: var(--accent-text);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-right: -10px;
+}
+.stepper b {
+  min-width: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

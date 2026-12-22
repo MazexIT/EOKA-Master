@@ -39,12 +39,19 @@ The first browser test run needs `npx playwright install chromium`.
 - Text is rendered through React only. Raw HTML is blocked by a lint rule.
 - Every translation key must exist in all three languages; TypeScript checks this.
 
+## Building a new page
+
+- Pick things from a grid and show a result: `PickerPage`, `PickGrid`, `Choice`, `Stepper` and `ItemSlots` in `src/ui`.
+- Calculations go to `src/lib` with tests, so pages only show them. Costs come from `src/lib/crafting.ts`.
+- A page keeps its own styles. Code that a second page needs moves to `src/ui` or `src/lib`; features do not import each other.
+
 ## Game data
 
-`src/data` holds items, loot, raid targets and our own icons. Names and drop chances come from the official
-[Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Recipes, research, recycling, damage and health come from the game
-files through [rust-items-json](https://github.com/bobosneefdev/rust-items-json) (build 25824447, October 2026), with the November
-2026 changes applied. Raid counts are calculated in `src/lib/raid.ts` and tested against published ones. Item descriptions are left out because that text
+`src/data` holds items, loot, raid targets and our own icons. Recipes, research, recycling, drop chances, damage and health come
+from the game files through [rust-items-json](https://github.com/bobosneefdev/rust-items-json) (build 25824447, October 2026), with
+the November and December 2026 changes applied. Names, weapon stats and everything else come from the official
+[Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Paid looks of items that are already listed are left out. Raid counts
+are calculated in `src/lib/raid.ts` and tested against published ones. Item descriptions are left out because that text
 belongs to Facepunch. `src/lib/gameData.test.ts` checks the files.
 
 ## Licence

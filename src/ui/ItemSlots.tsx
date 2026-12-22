@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
-import { ItemIcon } from '@/ui/ItemIcon';
-import styles from './Items.module.css';
+import { ItemIcon } from './ItemIcon';
+import styles from './ItemSlots.module.css';
 import { useItemNames } from './useItemNames';
 
 interface ItemSlotsProps {

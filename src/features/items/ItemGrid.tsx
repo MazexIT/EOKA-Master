@@ -3,7 +3,7 @@ import { useI18n } from '@/i18n';
 import type { Item } from '@/lib/gameData';
 import { tierOf } from '@/lib/itemSearch';
 import { ItemIcon } from '@/ui/ItemIcon';
-import styles from './Items.module.css';
+import styles from '@/ui/Tiles.module.css';
 import { iconTransition } from './transition';
 
 export function ItemGrid({ items }: { items: Item[] }) {
@@ -29,11 +29,17 @@ function ItemTile({ item, open }: { item: Item; open: boolean }) {
   const moving = useViewTransitionState(to) && !open;
   const tier = tierOf(item);
   return (
-    <Link to={to} viewTransition aria-current={open ? 'page' : undefined} title={item.name.en}>
+    <Link
+      className={styles.tile}
+      to={to}
+      viewTransition
+      aria-current={open ? 'page' : undefined}
+      title={item.name.en}
+    >
       <span style={moving ? iconTransition(item.id) : undefined}>
         <ItemIcon id={item.id} size="medium" />
       </span>
-      <span className={styles.tileName}>{unbroken(localName(item.name))}</span>
+      <span className={styles.name}>{unbroken(localName(item.name))}</span>
       {typeof tier === 'number' && tier > 0 && (
         <span className={styles.corner}>
           <span className="sr-only">{t('workbench')} </span>

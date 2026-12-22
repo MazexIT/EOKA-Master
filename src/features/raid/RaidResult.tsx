@@ -1,74 +1,60 @@
-import type { Ref } from 'react';
-import { ItemSlots } from '@/features/items/ItemSlots';
-import { useItemNames } from '@/features/items/useItemNames';
 import { useI18n } from '@/i18n';
 import { sortTotals } from '@/lib/crafting';
 import { changeCount, explosives, planRaid, type RaidEntry, type RaidPlan } from '@/lib/raid';
+import { Choice } from '@/ui/Choice';
 import { ItemIcon } from '@/ui/ItemIcon';
+import { ItemSlots } from '@/ui/ItemSlots';
+import { BigTotal, ResultPart } from '@/ui/PickerPage';
+import { Stepper } from '@/ui/Stepper';
+import { useItemNames } from '@/ui/useItemNames';
 import styles from './Raid.module.css';
 import { useTargetName } from './useTargetName';
 
 interface RaidResultProps {
-  ref: Ref<HTMLElement>;
   plan: RaidPlan;
   onChange: (next: (entries: RaidEntry[]) => RaidEntry[]) => void;
 }
 
-export function RaidResult({ ref, plan, onChange }: RaidResultProps) {
+export function RaidResult({ plan, onChange }: RaidResultProps) {
   const { t, number } = useI18n();
   const { shortName } = useItemNames();
   const nameOf = useTargetName();
   const entries = plan.lines.map((line) => line.entry);
 
-  if (entries.length === 0) {
-    return (
-      <section ref={ref} className={styles.result}>
-        <p className="muted">{t('raid_empty')}</p>
-      </section>
-    );
-  }
+  if (entries.length === 0) return <p className="muted">{t('raid_empty')}</p>;
 
   const same = (using: string | null) => entries.every((entry) => entry.using === using);
   const everywhere = (using: string | null) => entries.map((entry) => ({ ...entry, using }));
 
   return (
-    <section ref={ref} className={styles.result}>
-      <p className={styles.total} role="status">
-        <b>{number(plan.sulfur)}</b> {t('raid_sulfur')}
-      </p>
+    <>
+      <BigTotal value={number(plan.sulfur)} label={t('raid_sulfur')} />
 
-      <div className={styles.part}>
-        <h2>{t('raid_everywhere')}</h2>
+      <ResultPart title={t('raid_everywhere')}>
         <div className={styles.modes}>
-          <button
-            type="button"
-            className={styles.option}
-            aria-pressed={same(null)}
-            onClick={() => {
+          <Choice
+            chosen={same(null)}
+            onChoose={() => {
               onChange(() => everywhere(null));
             }}
           >
             <b>{t('raid_cheapest')}</b>
             <small>{number(planRaid(everywhere(null)).sulfur)}</small>
-          </button>
+          </Choice>
           {explosives.map(({ id }) => (
-            <button
+            <Choice
               key={id}
-              type="button"
-              className={styles.option}
-              title={shortName(id)}
-              aria-pressed={same(id)}
-              onClick={() => {
+              icon={{ id, name: shortName(id) }}
+              chosen={same(id)}
+              onChoose={() => {
                 onChange(() => everywhere(id));
               }}
             >
-              <ItemIcon id={id} size="small" />
-              <span className="sr-only">{shortName(id)} </span>
               <small>{number(planRaid(everywhere(id)).sulfur)}</small>
-            </button>
+            </Choice>
           ))}
         </div>
-      </div>
+      </ResultPart>
 
       <ul className={styles.lines}>
         {plan.lines.map(({ entry, options, chosen }) => (
@@ -76,67 +62,47 @@ export function RaidResult({ ref, plan, onChange }: RaidResultProps) {
             <div className={styles.line}>
               <ItemIcon id={entry.id} size="small" />
               <span className={styles.name}>{nameOf(entry.id)}</span>
-              <button
-                type="button"
-                className={styles.step}
-                aria-label={t('raid_less', { name: nameOf(entry.id) })}
-                onClick={() => {
-                  onChange((now) => changeCount(now, entry.id, -1));
+              <Stepper
+                count={entry.count}
+                name={nameOf(entry.id)}
+                onStep={(by) => {
+                  onChange((now) => changeCount(now, entry.id, by));
                 }}
-              >
-                −
-              </button>
-              <b>{number(entry.count)}</b>
-              <button
-                type="button"
-                className={styles.step}
-                aria-label={t('raid_more', { name: nameOf(entry.id) })}
-                onClick={() => {
-                  onChange((now) => changeCount(now, entry.id, 1));
-                }}
-              >
-                +
-              </button>
+              />
             </div>
             <div className={styles.options} role="group" aria-label={nameOf(entry.id)}>
               {options.map((option) => (
-                <button
+                <Choice
                   key={option.explosive.id}
-                  type="button"
-                  className={styles.option}
-                  title={shortName(option.explosive.id)}
-                  aria-pressed={option === chosen}
-                  onClick={() => {
+                  icon={{ id: option.explosive.id, name: shortName(option.explosive.id) }}
+                  chosen={option === chosen}
+                  onChoose={() => {
                     onChange((now) =>
                       now.map((one) => (one.id === entry.id ? { ...one, using: option.explosive.id } : one)),
                     );
                   }}
                 >
-                  <ItemIcon id={option.explosive.id} size="small" />
-                  <span className="sr-only">{shortName(option.explosive.id)} </span>
                   <b>×{number(option.count)}</b>
                   <small>{number(option.sulfur)}</small>
-                </button>
+                </Choice>
               ))}
             </div>
           </li>
         ))}
       </ul>
 
-      <div className={styles.part}>
-        <h2>{t('raid_carry')}</h2>
+      <ResultPart title={t('raid_carry')}>
         <ItemSlots entries={plan.carry.map(([id, count]) => ({ id, amount: number(count) }))} />
-      </div>
-      <div className={styles.part}>
-        <h2>{t('raid_farm')}</h2>
+      </ResultPart>
+      <ResultPart title={t('raid_farm')}>
         <ItemSlots
           entries={sortTotals(plan.raw).map(([id, amount]) => ({
             id,
             amount: number(Math.ceil(amount - 1e-9)),
           }))}
         />
-      </div>
+      </ResultPart>
       <p className="muted small-text">{t('raid_note')}</p>
-    </section>
+    </>
   );
 }

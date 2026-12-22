@@ -4,7 +4,7 @@ import { planCraft, sortTotals } from '@/lib/crafting';
 import type { Recipe } from '@/lib/gameData';
 import { QuantityField } from '@/ui/QuantityField';
 import { Fact } from './Fact';
-import { ItemSlots } from './ItemSlots';
+import { ItemSlots } from '@/ui/ItemSlots';
 import styles from './Items.module.css';
 
 export function CraftPanel({ recipe }: { recipe: Recipe }) {

@@ -1,4 +1,4 @@
-import { useItemNames } from '@/features/items/useItemNames';
+import { useItemNames } from '@/ui/useItemNames';
 import { useI18n, type MessageKey } from '@/i18n';
 
 /** Building blocks are not items, so their names are kept with the other translations. */

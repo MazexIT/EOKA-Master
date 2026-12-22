@@ -6,6 +6,10 @@
 .detailPane {
   min-width: 0;
 }
+/* the list is narrow beside an open item, so its tiles are smaller */
+.page[data-detail='true'] {
+  --tile-width: 104px;
+}
 .listPane {
   display: grid;
   grid-auto-rows: max-content;
@@ -63,110 +67,10 @@
 .search input:hover {
   border-color: var(--line-strong);
 }
-.grid,
-.slots,
 .sources {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 6px;
-}
-.grid li {
-  display: grid;
-}
-.grid a {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  justify-items: center;
-  gap: 4px;
-  padding: 18px 6px 10px;
-  background: var(--raised);
-  border-radius: var(--radius);
-  text-align: center;
-  text-decoration: none;
-  transition: background-color var(--quick);
-}
-.grid a:hover {
-  background: var(--slot-hover);
-}
-.grid a img {
-  transition: scale var(--smooth);
-}
-.grid a:hover img {
-  scale: 1.1;
-}
-.grid a:active img {
-  scale: 0.96;
-}
-.grid [aria-current='page'] {
-  background: var(--slot-hover);
-  box-shadow: inset 0 -3px 0 0 var(--accent-text);
-}
-.tileName {
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  hyphens: auto;
-}
-.corner {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-}
-.slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 8px;
-}
-.slots a {
-  display: grid;
-  gap: 5px;
-  width: 78px;
-  text-decoration: none;
-}
-.slot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 78px;
-  padding-bottom: 16px;
-  background: var(--slot);
-  border-radius: var(--radius);
-  transition: background-color var(--quick);
-}
-.slots a:hover .slot {
-  background: var(--slot-hover);
-}
-.slot b {
-  position: absolute;
-  right: 6px;
-  bottom: 2px;
-  font: 700 15px/1.3 var(--font);
-  font-variant-numeric: tabular-nums;
-}
-.slot small {
-  position: absolute;
-  top: 3px;
-  left: 6px;
-  color: var(--accent-text);
-  font-size: 12px;
-  font-weight: 600;
-}
-.slotName {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.25;
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 .sources {
   display: grid;
@@ -263,11 +167,5 @@
   }
   .page[data-detail='true'] .sources {
     grid-template-columns: 1fr;
-  }
-  .grid {
-    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  }
-  .page[data-detail='true'] .grid {
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   }
 }

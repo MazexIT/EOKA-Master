@@ -5,7 +5,7 @@ import { getLootSource } from '@/lib/gameData';
 import { ItemIcon } from '@/ui/ItemIcon';
 import { ChanceTable } from './ChanceTable';
 import styles from './Items.module.css';
-import { useItemNames } from './useItemNames';
+import { useItemNames } from '@/ui/useItemNames';
 
 export function LootDetail() {
   const { t, localName, language } = useI18n();
