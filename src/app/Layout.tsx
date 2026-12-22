@@ -1,0 +1,96 @@
+import { useEffect, useRef } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router';
+import { LANGUAGES, useI18n } from '@/i18n';
+import { Icon } from '@/ui/Icon';
+import styles from './Layout.module.css';
+import { PRIMARY_SECTIONS, SECTIONS, type Section } from './sections';
+
+const LANGUAGE_LABELS = { uk: 'UA', en: 'EN', ru: 'RU' } as const;
+const MORE_SECTIONS = SECTIONS.filter((section) => !PRIMARY_SECTIONS.includes(section));
+
+export function Layout() {
+  const { language, setLanguage, t } = useI18n();
+  const { pathname } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const sheet = useRef<HTMLDialogElement>(null);
+
+  const current = SECTIONS.find((section) => pathname.split('/')[1] === section);
+  const inMore = current !== undefined && MORE_SECTIONS.includes(current);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = current ? `${t(`tab_${current}`)} | EOKA Master` : 'EOKA Master';
+  }, [language, current, t]);
+
+  useEffect(() => {
+    sheet.current?.close();
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  const link = (section: Section) => (
+    <NavLink key={section} to={`/${section}`}>
+      <Icon name={section} />
+      <span>{t(`tab_${section}`)}</span>
+    </NavLink>
+  );
+
+  return (
+    <>
+      <button type="button" className={styles.skip} onClick={() => main.current?.focus()}>
+        {t('skip')}
+      </button>
+      <header className={styles.top}>
+        <div className={styles.brand}>
+          <b>EOKA Master</b>
+          <span>{t('brand_sub')}</span>
+        </div>
+        <div className={styles.languages} role="group" aria-label={t('language')}>
+          {LANGUAGES.map((code) => (
+            <button
+              key={code}
+              type="button"
+              aria-pressed={code === language}
+              onClick={() => {
+                setLanguage(code);
+              }}
+            >
+              {LANGUAGE_LABELS[code]}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div className={styles.shell}>
+        <nav className={styles.side} aria-label={t('sections')}>
+          {SECTIONS.map(link)}
+        </nav>
+        <div className={styles.content}>
+          <main ref={main} tabIndex={-1}>
+            <Outlet />
+          </main>
+          <footer className={styles.notice}>{t('notice')}</footer>
+        </div>
+      </div>
+
+      <nav className={styles.bottom} aria-label={t('sections')}>
+        {PRIMARY_SECTIONS.map(link)}
+        <button
+          type="button"
+          className={inMore ? styles.active : undefined}
+          aria-haspopup="dialog"
+          onClick={() => sheet.current?.showModal()}
+        >
+          <Icon name="more" />
+          <span>{inMore ? t(`tab_${current}`) : t('more')}</span>
+        </button>
+      </nav>
+      <dialog ref={sheet} className={styles.sheet} aria-label={t('more')}>
+        <h2>{t('more')}</h2>
+        <nav aria-label={t('more')}>{MORE_SECTIONS.map(link)}</nav>
+        <button type="button" className="button" onClick={() => sheet.current?.close()}>
+          {t('close')}
+        </button>
+      </dialog>
+    </>
+  );
+}

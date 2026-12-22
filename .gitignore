@@ -1,0 +1,20 @@
+# dependencies and builds
+node_modules/
+dist/
+dist-offline/
+playwright-report/
+test-results/
+coverage/
+.netlify/
+
+# secrets and local files
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+
+# old single-file version, kept only as a reference for the rewrite
+# (includes data derived from a GPL-3.0 project, so it must not enter git history)
+_source/
