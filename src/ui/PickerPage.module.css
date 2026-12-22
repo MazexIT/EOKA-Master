@@ -26,6 +26,17 @@
 .quiet:hover {
   color: var(--text);
 }
+.hint {
+  display: none;
+  margin-top: -14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hint {
+    display: block;
+  }
+}
 .group {
   display: grid;
   gap: 8px;

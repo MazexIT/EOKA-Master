@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useMatch } from 'react-router';
+import { Link, NavLink, Outlet, useMatch, useNavigate } from 'react-router';
 import { useI18n } from '@/i18n';
 import { LOOT_KINDS, lootSources, type LootKind } from '@/lib/gameData';
 import { normalize } from '@/lib/itemSearch';
+import { useHotkey } from '@/lib/useHotkey';
 import { Chips } from '@/ui/Chips';
 import styles from './Items.module.css';
 import { SearchField } from './SearchField';
@@ -13,6 +14,10 @@ export function LootPage() {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<LootKind | 'all'>('all');
   const detailOpen = useMatch('/loot/:id') !== null;
+  const navigate = useNavigate();
+  useHotkey('Escape', () => {
+    if (detailOpen) void navigate('/loot', { viewTransition: true });
+  });
 
   const text = normalize(query);
   const found = lootSources

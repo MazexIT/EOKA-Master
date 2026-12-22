@@ -1,0 +1,27 @@
+/* Useless without a mouse and keyboard, so phones do not see it. */
+.hotkeys {
+  display: none;
+}
+.hotkeys dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.hotkeys div {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+.hotkeys dt {
+  display: flex;
+  gap: 6px;
+}
+.hotkeys dd {
+  margin: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hotkeys {
+    display: grid;
+  }
+}

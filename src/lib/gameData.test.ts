@@ -5,8 +5,8 @@ import { CATEGORIES, getItem, items, LOOT_KINDS, lootSources } from './gameData'
 
 const name = z.strictObject({
   en: z.string().min(1),
-  uk: z.string().min(1).optional(),
-  ru: z.string().min(1).optional(),
+  uk: z.string().min(1),
+  ru: z.string().min(1),
 });
 const quantity = z.number().positive();
 const pairs = z.array(z.tuple([z.string(), z.string()]));

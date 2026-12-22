@@ -61,6 +61,19 @@
   font-size: 16px;
   transition: border-color var(--quick);
 }
+.search kbd {
+  display: none;
+  position: absolute;
+  right: 14px;
+  top: 13px;
+  pointer-events: none;
+}
+/* only where there is a keyboard to press it on, and not over typed text */
+@media (hover: hover) and (pointer: fine) {
+  .search input:placeholder-shown:not(:focus) + kbd {
+    display: block;
+  }
+}
 .search input::placeholder {
   color: var(--muted);
 }

@@ -51,3 +51,30 @@ test('remembers the chosen category', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Зброя' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('link', { name: 'Автомат (АК)' })).toBeVisible();
 });
+
+test('hotkeys open the search, clear it and close an item', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone has no keyboard');
+  await page.goto('/#/items/rifle.ak');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Автомат (АК)');
+  await page.keyboard.press('Slash');
+  const search = page.getByRole('searchbox');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('');
+  await page.keyboard.type('c4');
+  await page.keyboard.press('Escape');
+  await expect(search).toHaveValue('');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/#\/items$/);
+});
+
+test('arrows change an amount', async ({ page }) => {
+  await page.goto('/#/items/explosive.timed');
+  const amount = page.getByLabel('Скільки потрібно штук');
+  await amount.press('ArrowUp');
+  await expect(amount).toHaveValue('2');
+  await amount.press('Shift+ArrowUp');
+  await expect(amount).toHaveValue('12');
+  await amount.press('ArrowDown');
+  await expect(amount).toHaveValue('11');
+});

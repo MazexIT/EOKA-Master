@@ -39,6 +39,9 @@ const terms: Partial<Record<string, { uk: string; ru: string }>> = {
   'Farming Genetics': { uk: 'Генетика рослин', ru: 'Генетика растений' },
   Comfort: { uk: 'Комфорт', ru: 'Комфорт' },
   'Bleed Resistance': { uk: 'Захист від кровотечі', ru: 'Защита от кровотечения' },
+  'Hunger Capacity': { uk: 'Запас ситості', ru: 'Запас сытости' },
+  'Animal Repellent': { uk: 'Відлякує тварин', ru: 'Отпугивает животных' },
+  'Livestock Handling': { uk: 'Приручення худоби', ru: 'Приручение скота' },
   'Metabolism Speed': { uk: 'Швидкість метаболізму', ru: 'Скорость метаболизма' },
   Wolf: { uk: 'Вовк', ru: 'Волк' },
   Crocodile: { uk: 'Крокодил', ru: 'Крокодил' },
@@ -67,4 +70,20 @@ const terms: Partial<Record<string, { uk: string; ru: string }>> = {
 
 export function gameTerm(label: string, language: Language): string {
   return language === 'en' ? label : (terms[label]?.[language] ?? label);
+}
+
+const units: [RegExp, { uk: string; ru: string }][] = [
+  [/ over /, { uk: ' за ', ru: ' за ' }],
+  [/ hours?$/, { uk: ' год', ru: ' ч' }],
+  [/ min$/, { uk: ' хв', ru: ' мин' }],
+  [/ sec$/, { uk: ' с', ru: ' с' }],
+];
+
+/** Turns "+75 over 30.0 sec" into the current language. */
+export function gameValue(value: string, language: Language): string {
+  const plain = value.replace(/(\d)\.0\b/g, '$1');
+  if (language === 'en') return plain;
+  return units
+    .reduce((text, [pattern, words]) => text.replace(pattern, words[language]), plain)
+    .replace(/(\d)\.(\d)/g, '$1,$2');
 }

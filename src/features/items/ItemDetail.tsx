@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { useI18n } from '@/i18n';
-import { gameTerm } from '@/i18n/gameTerms';
+import { gameTerm, gameValue } from '@/i18n/gameTerms';
 import { getDrops, getItem, getUses, type Item } from '@/lib/gameData';
 import { changeCount, isRaidTarget, raidStore } from '@/lib/raid';
 import { CopyButton } from '@/ui/CopyButton';
@@ -34,7 +34,7 @@ function ItemArticle({ item }: { item: Item }) {
     </Link>
   );
   const pairs = (rows: [string, string][]) =>
-    rows.map(([label, value]) => [gameTerm(label, language), value]);
+    rows.map(([label, value]) => [gameTerm(label, language), gameValue(value, language)]);
 
   return (
     <article className={styles.article}>
@@ -203,7 +203,10 @@ function ItemArticle({ item }: { item: Item }) {
         <section>
           <h2>{t('buffs')}</h2>
           <SimpleTable
-            rows={item.buffs.map(([label = '', ...values]) => [gameTerm(label, language), ...values])}
+            rows={item.buffs.map(([label = '', ...values]) => [
+              gameTerm(label, language),
+              ...values.map((value) => gameValue(value, language)),
+            ])}
           />
         </section>
       )}

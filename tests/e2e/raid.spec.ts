@@ -39,3 +39,18 @@ test('a door can be added from its own page', async ({ page }) => {
   await expect(page).toHaveURL(/#\/raid$/);
   await expect(page.locator(total)).toContainText('3 750');
 });
+
+test('the right mouse button takes targets away, five at a time with Shift', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone has no right mouse button');
+  await page.goto('/#/raid');
+  const door = page.getByRole('button', { name: /^Металеві двері/ });
+  await door.click({ modifiers: ['Shift'] });
+  await door.click();
+  await expect(door).toContainText('×6');
+  await door.click({ button: 'right' });
+  await expect(door).toContainText('×5');
+  await door.click({ button: 'right', modifiers: ['Shift'] });
+  await expect(page.locator(total)).toHaveCount(0);
+  await door.click({ button: 'right' });
+  await expect(page.locator(total)).toHaveCount(0);
+});

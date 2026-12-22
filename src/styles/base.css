@@ -119,6 +119,14 @@ a:hover {
   padding: 5px 12px;
   font-size: 14px;
 }
+kbd {
+  padding: 2px 8px;
+  background: var(--slot);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font: 600 13px/1.5 var(--font);
+  white-space: nowrap;
+}
 .sr-only {
   position: absolute;
   width: 1px;

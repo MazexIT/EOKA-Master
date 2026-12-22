@@ -27,6 +27,7 @@ export function PickerPage({ title, groups, onClear, summary, children }: Picker
             </button>
           )}
         </header>
+        <p className={styles.hint}>{t('mouse_hint')}</p>
         {groups.map(({ name, content }) => (
           <section key={name} className={styles.group}>
             <h2>{name}</h2>

@@ -1,11 +1,12 @@
 import { useDeferredValue, useState } from 'react';
-import { Link, Outlet, useMatch } from 'react-router';
+import { Link, Outlet, useMatch, useNavigate } from 'react-router';
 import { z } from 'zod';
 import { useI18n } from '@/i18n';
 import { CATEGORIES } from '@/lib/gameData';
 import { findItems, hasTiers, TIERS } from '@/lib/itemSearch';
 import { createStore } from '@/lib/storage';
 import { useStore } from '@/lib/useStore';
+import { useHotkey } from '@/lib/useHotkey';
 import { Chips } from '@/ui/Chips';
 import { ItemGrid } from './ItemGrid';
 import styles from './Items.module.css';
@@ -26,6 +27,10 @@ export function ItemsPage() {
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(PAGE);
   const detailOpen = useMatch('/items/:id') !== null;
+  const navigate = useNavigate();
+  useHotkey('Escape', () => {
+    if (detailOpen) void navigate('/items', { viewTransition: true });
+  });
   const deferredQuery = useDeferredValue(query);
   const found = findItems({ query: deferredQuery, ...filter });
   const showTiers = filter.category !== 'all' && hasTiers(filter.category);

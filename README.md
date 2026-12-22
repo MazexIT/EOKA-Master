@@ -49,7 +49,8 @@ The first browser test run needs `npx playwright install chromium`.
 
 `src/data` holds items, loot, raid targets and our own icons. Recipes, research, recycling, drop chances, damage and health come
 from the game files through [rust-items-json](https://github.com/bobosneefdev/rust-items-json) (build 25824447, October 2026), with
-the November and December 2026 changes applied. Names, weapon stats and everything else come from the official
+the November and December 2026 changes applied. Teas and pies follow rust.wiki, December 2026. Ukrainian and Russian names
+are ours. Weapon stats and everything else come from the official
 [Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Paid looks of items that are already listed are left out. Raid counts
 are calculated in `src/lib/raid.ts` and tested against published ones. Item descriptions are left out because that text
 belongs to Facepunch. `src/lib/gameData.test.ts` checks the files.
