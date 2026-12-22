@@ -11,16 +11,10 @@ export type MessageKey = keyof Messages;
 
 const messages: Record<Language, Messages> = { uk, en, ru };
 
-export function detectLanguage(preferred: readonly string[]): Language {
-  for (const tag of preferred) {
-    const code = tag.toLowerCase().split('-')[0];
-    const match = LANGUAGES.find((language) => language === code);
-    if (match) return match;
-  }
-  return 'uk';
-}
+/** Everyone starts in Ukrainian, whatever the browser prefers. A language chosen by hand is remembered. */
+const DEFAULT_LANGUAGE: Language = 'uk';
 
-const languageStore = createStore('language', z.enum(LANGUAGES), detectLanguage(navigator.languages));
+const languageStore = createStore('language', z.enum(LANGUAGES), DEFAULT_LANGUAGE);
 
 const LOCALES: Record<Language, string> = { uk: 'uk-UA', en: 'en-US', ru: 'ru-RU' };
 

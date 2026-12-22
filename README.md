@@ -1,7 +1,7 @@
 # EOKA Master
 
 An unofficial helper for Rust players: items and crafting, raid calculator, bases, electricity, monuments,
-binds and maps. Ukrainian, English and Russian.
+binds and maps. Ukrainian by default, with English and Russian.
 
 The app is being rewritten from a single HTML file into React and TypeScript. The foundation is in place and
 sections are moved over one at a time.
@@ -42,7 +42,8 @@ The first browser test run needs `npx playwright install chromium`.
 ## Game data
 
 `src/data` holds items, loot and our own icons. Names, recipes and drop chances come from the official
-[Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Item descriptions are left out because that text
+[Rust Wiki](https://wiki.facepunch.com/rust/), February 2026. Five recipes missing there (three rockets, SAM ammo, Tesla coil) were
+checked against several current sites in December 2026. Item descriptions are left out because that text
 belongs to Facepunch. `src/lib/gameData.test.ts` checks the files.
 
 ## Licence

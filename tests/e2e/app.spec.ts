@@ -29,6 +29,16 @@ test('every section opens in every language', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test.describe('in an English browser', () => {
+  test.use({ locale: 'en-US' });
+
+  test('the app still starts in Ukrainian', async ({ page }) => {
+    await page.goto('/#/raid');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'uk');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Рейд');
+  });
+});
+
 test('language changes the page language and tab title and is remembered', async ({ page }) => {
   await page.goto('/#/raid');
   await expect(page).toHaveTitle('Рейд | EOKA Master');
