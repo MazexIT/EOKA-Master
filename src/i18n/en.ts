@@ -3,6 +3,8 @@ import type { Messages } from './uk';
 export const en: Messages = {
   brand_sub: 'unofficial helper for Rust',
   language: 'Language',
+  theme_light: 'Switch to light theme',
+  theme_dark: 'Switch to dark theme',
   sections: 'Sections',
   more: 'More',
   close: 'Close',

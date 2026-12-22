@@ -1,5 +1,6 @@
 /* Weathered steel, bone-white text and one accent: sulfur, the resource every raid is counted in. */
 :root {
+  color-scheme: dark;
   --ground: #1c2225;
   --raised: #252c30;
   --slot: #2d363a;
@@ -10,7 +11,9 @@
   --text: #efe9dc;
   --muted: #a9b1ab;
   --accent: #ecc34a;
+  --accent-hover: #f6d468;
   --accent-ink: #211b08;
+  --accent-text: var(--accent);
   --danger: #ef8f6c;
 
   --radius: 4px;
@@ -23,6 +26,23 @@
 
   --quick: 140ms cubic-bezier(0.2, 0, 0, 1);
   --smooth: 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The same steel in daylight. Sulfur is too pale to read on it, so accent text and lines get a darker ochre. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #dfe4e2;
+  --raised: #eff2f1;
+  --slot: #cdd6d2;
+  --slot-hover: #bfcac5;
+  --well: #fafbfb;
+  --line: #bcc6c2;
+  --line-strong: #7b8783;
+  --text: #1b2224;
+  --muted: #4a5551;
+  --accent: #edbd37;
+  --accent-hover: #f5cb52;
+  --accent-text: #6f4e00;
+  --danger: #a63414;
 }
 @media (min-width: 1000px) {
   :root {

@@ -88,3 +88,13 @@ test('the offline file works from disk', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Рейд');
   expect(errors).toEqual([]);
 });
+
+test('the light theme is remembered', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Увімкнути світлу тему' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.getByRole('button', { name: 'Увімкнути темну тему' })).toBeVisible();
+});

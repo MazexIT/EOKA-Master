@@ -2,6 +2,8 @@
 export const uk = {
   brand_sub: 'неофіційний помічник для Rust',
   language: 'Мова',
+  theme_light: 'Увімкнути світлу тему',
+  theme_dark: 'Увімкнути темну тему',
   sections: 'Розділи',
   more: 'Ще',
   close: 'Закрити',

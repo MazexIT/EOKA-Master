@@ -19,7 +19,7 @@
   display: block;
   width: 8px;
   height: 2px;
-  background: var(--accent);
+  background: var(--accent-text);
   border-radius: 1px;
   opacity: 0;
   animation: fly 380ms cubic-bezier(0.1, 0.8, 0.3, 1);

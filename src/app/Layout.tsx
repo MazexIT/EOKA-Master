@@ -3,6 +3,7 @@ import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { LANGUAGES, useI18n } from '@/i18n';
 import { Icon } from '@/ui/Icon';
 import { Spark } from '@/ui/Spark';
+import { ThemeSwitch } from '@/ui/ThemeSwitch';
 import styles from './Layout.module.css';
 import { PRIMARY_SECTIONS, SECTIONS, type Section } from './sections';
 
@@ -51,19 +52,22 @@ export function Layout() {
           <Spark />
           EOKA Master
         </Link>
-        <div className={styles.languages} role="group" aria-label={t('language')}>
-          {LANGUAGES.map((code) => (
-            <button
-              key={code}
-              type="button"
-              aria-pressed={code === language}
-              onClick={() => {
-                setLanguage(code);
-              }}
-            >
-              {LANGUAGE_LABELS[code]}
-            </button>
-          ))}
+        <div className={styles.settings}>
+          <div className={styles.languages} role="group" aria-label={t('language')}>
+            {LANGUAGES.map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={code === language}
+                onClick={() => {
+                  setLanguage(code);
+                }}
+              >
+                {LANGUAGE_LABELS[code]}
+              </button>
+            ))}
+          </div>
+          <ThemeSwitch />
         </div>
       </header>
 

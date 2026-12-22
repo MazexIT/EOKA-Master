@@ -1,0 +1,52 @@
+/* Shows the theme you are in: a moon in the dark one, a sun in the light one. */
+.switch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.switch:active svg {
+  scale: 0.88;
+}
+.switch svg {
+  overflow: visible;
+  transition: scale var(--quick);
+}
+.disc {
+  fill: currentColor;
+  transform-origin: 12px 12px;
+  transition: scale 420ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.shadow {
+  transition: translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rays {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-origin: 12px 12px;
+  scale: 0.4;
+  rotate: -60deg;
+  opacity: 0;
+  transition:
+    scale 420ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    rotate 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity var(--quick);
+}
+:root[data-theme='light'] .disc {
+  scale: 0.6;
+}
+:root[data-theme='light'] .shadow {
+  translate: 14px -14px;
+}
+:root[data-theme='light'] .rays {
+  scale: 1;
+  rotate: 0deg;
+  opacity: 1;
+}

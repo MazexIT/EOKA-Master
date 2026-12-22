@@ -3,6 +3,8 @@ import type { Messages } from './uk';
 export const ru: Messages = {
   brand_sub: 'неофициальный помощник для Rust',
   language: 'Язык',
+  theme_light: 'Включить светлую тему',
+  theme_dark: 'Включить тёмную тему',
   sections: 'Разделы',
   more: 'Ещё',
   close: 'Закрыть',
